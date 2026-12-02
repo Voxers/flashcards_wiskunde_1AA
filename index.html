@@ -1,0 +1,82 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wiskunde · Studiekaarten</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#20332e;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 16px}h1{font-size:28px;margin-bottom:4px}p{line-height:1.5}button,select{font:inherit;border:1px solid #b6c8c0;border-radius:12px;padding:13px;background:white;color:inherit;cursor:pointer}select{width:100%}button:focus-visible,select:focus-visible{outline:3px solid #438c70}#card{width:100%;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:25px;margin:18px 0;box-shadow:0 5px 20px #173a2010}#face{font-size:12px;letter-spacing:2px;color:#52756a}#content{font-size:23px;font-weight:600;line-height:1.45}small{color:#52756a}.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.row button{flex:1}#yes{background:#176b4d;color:white}#no{background:#fff0df;color:#75430b}progress{width:100%;accent-color:#176b4d;height:12px}label{display:block;margin:18px 0}button:disabled{opacity:.45;cursor:default}footer{font-size:13px;color:#52756a} </style></head><body><main><h1>Wiskunde · Studiekaarten</h1><p>Lees de vraag, zeg het antwoord hardop en draai de kaart om.</p><select id="module" aria-label="Module"></select><p id="status" aria-live="polite"></p><progress id="progress" value="0" max="100"></progress><button id="card"><span id="face"></span><span id="content"></span><small id="hint">Tik om om te draaien</small></button><div class="row"><button id="no">↻ Nog oefenen</button><button id="yes">✓ Gekend</button></div><div class="row"><button id="prev">← Vorige</button><button id="next">Volgende →</button><button id="shuffle">Schudden</button></div><label><input type="checkbox" id="retry"> Alleen kaarten die ik nog niet ken</label><button id="reset">Voortgang module wissen</button><footer><p>Je voortgang wordt alleen in deze browser bewaard.</p><p id="warning"></p></footer></main><script>
+const decks=[{name:'Module 1 · Getallen en verzamelingen',cards:`Wat is een verzameling?|Een groepering van dingen of objecten met een gemeenschappelijk kenmerk.
+Wat zijn elementen?|De objecten die tot een verzameling behoren.
+Op welke twee manieren kun je een verzameling voorstellen?|Door opsomming en in een venndiagram.
+Wat is een deelverzameling?|Een verzameling waarvan elk element ook een element van de andere verzameling is.
+Wat betekenen ∈ en ∉?|Is een element van / is geen element van.
+Wat betekenen ⊂ en ⊄?|Is een deelverzameling van / is geen deelverzameling van.
+Wat zijn natuurlijke getallen?|De getallen waarmee we tellen: 0, 1, 2, 3, …
+Wat zijn gehele getallen?|De natuurlijke getallen en de negatieve gehele getallen.
+Wat is een rationaal getal?|Een getal dat geschreven kan worden als een breuk van twee gehele getallen, waarbij de noemer verschillend is van 0.
+Welke symbolen gebruiken we voor de drie getallenverzamelingen?|ℕ: natuurlijke getallen. ℤ: gehele getallen. ℚ: rationale getallen.
+Hoe verhouden de drie getallenverzamelingen zich tot elkaar?|ℕ ⊂ ℤ ⊂ ℚ
+Wat is een toestandsteken?|Een plus- of minteken dat aangeeft of een getal groter of kleiner is dan nul.
+Waarom heet ons talstelsel een decimaal talstelsel?|Omdat we tien cijfers gebruiken: 0 tot en met 9.
+Waarom is het decimaal talstelsel een positiestelsel?|Omdat de waarde van een cijfer afhankelijk is van zijn plaats in het getal.
+Wat is een stambreuk?|Een breuk waarvan de teller 1 is en de noemer een natuurlijk getal verschillend van 0.
+Wat is een echte breuk?|Een breuk waarbij de teller kleiner is dan de noemer (bij positieve breuken).
+Wat is een onechte breuk?|Bij positieve breuken: een breuk waarbij de teller groter dan of gelijk is aan de noemer.
+Wat is de schaal?|De verhouding van de afmeting op het schaalmodel tot de afmeting in werkelijkheid.
+Wat betekent procent?|Per honderd.
+Wat is de periode van een decimale schrijfwijze?|De cijfergroep die telkens terugkomt.
+Welke drie resultaten kun je krijgen als je de teller deelt door de noemer?|Een geheel getal, een eindig decimaal getal of een decimale vorm met een periode.
+Hoe rond je af op een tiende?|Kijk naar het cijfer van de honderdsten. Kleiner dan 5: naar beneden. Vanaf 5: naar boven.
+Wat is schatten?|Een benaderende uitkomst bepalen door met afgeronde getallen te werken.`},{name:'Module 2 · Oriëntatie in de ruimte',cards:`Noem de zes ruimtefiguren uit je handboek.|Kubus, balk, piramide, cilinder, kegel en bol.
+Welke ruimtefiguur heeft geen vlakke zijvlakken?|Een bol.
+Wat is het grondvlak?|Het vlak waarop een ruimtefiguur rust.
+Wat is de mantel?|Het gebogen vlak van een cilinder of kegel.
+Welke vorm hebben de zijvlakken van een kubus?|Vierkanten.
+Welke vorm hebben de zijvlakken van een balk?|Rechthoeken.
+Welke vorm hebben de zijvlakken naast het grondvlak van een piramide?|Driehoeken.
+Hoe stel je een punt voor?|Met een stip en een hoofdletter.
+Wat is een lijnstuk?|Een deel van een rechte dat begrensd wordt door twee punten.
+Wat is een rechte?|Een lijn die aan beide kanten onbegrensd doorloopt.
+Wat is een halfrechte?|Een deel van een rechte dat aan één kant begrensd is door een punt.
+Wat is de drager van een lijnstuk?|De rechte waarvan het lijnstuk een deel is.
+Hoeveel punten bevat een lijnstuk?|Oneindig veel punten.
+Hoeveel rechten kun je door twee verschillende punten tekenen?|Juist één rechte.
+Wat zijn collineaire punten?|Punten die op dezelfde rechte liggen.
+Wat zijn niet-collineaire punten?|Punten die niet allemaal op dezelfde rechte liggen.
+Wat is een hoek?|Twee halfrechten met hetzelfde grenspunt.
+Wat zijn de benen van een hoek?|De twee halfrechten die de hoek vormen.
+Wat is het hoekpunt?|Het gemeenschappelijke grenspunt van de twee halfrechten.
+Wat is een veelhoek?|Een vlakke figuur begrensd door lijnstukken.
+Wat is een diagonaal?|Een lijnstuk begrensd door twee niet-opeenvolgende hoekpunten van een veelhoek.
+Wat is een convexe veelhoek?|Een veelhoek waarbij alle diagonalen in de veelhoek liggen.
+Hoeveel punten bepalen een driehoek?|Drie niet-collineaire punten.
+Wat is de ingesloten hoek van twee opeenvolgende zijden?|De hoek die door die twee zijden gevormd wordt.
+Wat zijn de aanliggende hoeken van een zijde?|De hoeken aan de twee eindpunten van die zijde.
+Wat is de overstaande zijde van hoek A in driehoek ABC?|[BC]
+Wat is de overstaande hoek van zijde [AB] in driehoek ABC?|Hoek C.
+Wat is het verschil tussen [AB], AB en [AB zonder sluitend haakje?|Lijnstuk, rechte en halfrechte met grenspunt A.
+Wat is het verschil tussen A ∈ r en [AB] ⊂ r?|Punt A ligt op rechte r. Lijnstuk [AB] is een deel van rechte r.`},{name:'Module 3 · Rekenen met positieve getallen',cards:`Wat is de ijk van een getallenas?|De gekozen eenheid waarmee je de getallenas indeelt.
+Wat betekenen ≤ en ≥?|Kleiner dan of gelijk aan / groter dan of gelijk aan.
+Hoe heten de getallen bij een optelling?|Termen.
+Hoe heet het resultaat van een optelling?|De som.
+Hoe heten de getallen bij een aftrekking?|Het aftrektal en de aftrekker.
+Hoe heet het resultaat van een aftrekking?|Het verschil.
+Hoe heten de getallen bij een vermenigvuldiging?|Factoren.
+Hoe heet het resultaat van een vermenigvuldiging?|Het product.
+Hoe heten de getallen bij een deling?|Het deeltal en de deler.
+Hoe heet het resultaat van een deling?|Het quotiënt.
+Wat is commutativiteit?|De volgorde van de termen of factoren mag verwisseld worden.
+Welke bewerkingen zijn commutatief?|Optelling en vermenigvuldiging.
+Wat is associativiteit?|De manier waarop je termen of factoren groepeert, verandert de uitkomst niet.
+Welke bewerkingen zijn associatief?|Optelling en vermenigvuldiging.
+Wat is distributiviteit?|Een vermenigvuldiging verdelen over een som of verschil: a × (b + c) = a × b + a × c.
+Wat is een neutraal element?|Een element dat bij een bewerking het andere getal onveranderd laat.
+Wat is het neutraal element van de optelling?|0.
+Wat is het neutraal element van de vermenigvuldiging?|1.
+Wat is het opslorpend element van de vermenigvuldiging?|0.
+Wat is het grondtal van een macht?|Het getal dat tot een macht verheven wordt.
+Wat geeft de exponent aan?|Hoeveel keer het grondtal als factor voorkomt.
+Wat is een kwadraat?|Een macht met exponent 2.
+Wat is de vierkantswortel van een positief getal?|Het positieve getal waarvan het kwadraat gelijk is aan dat getal.
+Hoe bereken je 15% van een getal?|Vermenigvuldig het getal met 0,15.
+Hoe vermeerder je een getal met 15% in één bewerking?|Vermenigvuldig met 1,15.
+Hoe verminder je een getal met 15% in één bewerking?|Vermenigvuldig met 0,85.
+Wat is de volgorde van de bewerkingen?|Haakjes; machten en vierkantswortels; vermenigvuldigingen en delingen; optellingen en aftrekkingen.
+Wat doe je bij bewerkingen met dezelfde voorrang?|Je werkt van links naar rechts.`}].map(d=>({...d,cards:d.cards.split('\n').map(s=>s.split('|'))}));
+const $=id=>document.getElementById(id);let m=0,i=0,flip=false,order=[],known={};const key='studiekaarten-v1';try{known=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify(known))}catch(e){$('warning').textContent='Bewaren lukt niet in deze browser.'}}function id(j){return m+'-'+j}function active(){return order.filter(j=>!$('retry').checked||known[id(j)]!==true)}function render(){const a=active(),n=decks[m].cards.length,k=decks[m].cards.filter((_,j)=>known[id(j)]===true).length;i=a.length?(i+a.length)%a.length:0;$('status').textContent=`${a.length?i+1:0} / ${a.length} kaarten · ${k} van ${n} gekend`;$('progress').value=100*k/n;$('face').textContent=a.length?(flip?'ANTWOORD':'VRAAG'):'KLAAR';$('content').textContent=a.length?decks[m].cards[a[i]][flip?1:0]:'Alle kaarten gekend!';$('hint').hidden=!a.length;for(const b of ['card','yes','no','prev','next','shuffle'])$(b).disabled=!a.length}function start(){order=decks[m].cards.map((_,j)=>j);i=0;flip=false;render()}function move(d){i+=d;flip=false;render()}function rate(v){const a=active();if(!a.length)return;known[id(a[i])]=v;save();if(!v||!$('retry').checked)i++;flip=false;render()}decks.forEach((d,j)=>$('module').add(new Option(d.name,j)));$('module').onchange=()=>{m=Number($('module').value);start()};$('card').onclick=()=>{flip=!flip;render()};$('yes').onclick=()=>rate(true);$('no').onclick=()=>rate(false);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('retry').onchange=()=>{i=0;flip=false;render()};$('shuffle').onclick=()=>{for(let j=order.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}i=0;flip=false;render()};$('reset').onclick=()=>{if(confirm('Voortgang van deze module wissen?')){decks[m].cards.forEach((_,j)=>delete known[id(j)]);save();start()}};start();
+</script></body></html>

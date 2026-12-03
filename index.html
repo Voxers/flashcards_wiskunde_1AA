@@ -1,103 +1,126 @@
 <!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wiskunde · Studiekaarten</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#20332e;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 16px}h1{font-size:28px;margin-bottom:4px}p{line-height:1.5}button,select{font:inherit;border:1px solid #b6c8c0;border-radius:12px;padding:13px;background:white;color:inherit;cursor:pointer}select{width:100%}button:focus-visible,select:focus-visible{outline:3px solid #438c70}#card{width:100%;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:25px;margin:18px 0;box-shadow:0 5px 20px #173a2010}#face{font-size:12px;letter-spacing:2px;color:#52756a}#content{white-space:pre-line;font-size:21px;font-weight:600;line-height:1.45}small{color:#52756a}.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.row button{flex:1}#yes{background:#176b4d;color:white}#no{background:#fff0df;color:#75430b}progress{width:100%;accent-color:#176b4d;height:12px}label{display:block;margin:18px 0}button:disabled{opacity:.45;cursor:default}footer{font-size:13px;color:#52756a} </style></head><body><main><h1>Wiskunde · Studiekaarten</h1><p>Lees de vraag, zeg het antwoord hardop en draai de kaart om.</p><select id="module" aria-label="Module"></select><p id="status" aria-live="polite"></p><progress id="progress" value="0" max="100"></progress><button id="card"><span id="face"></span><span id="content"></span><small id="hint">Tik om om te draaien</small></button><div class="row"><button id="no">↻ Nog oefenen</button><button id="yes">✓ Gekend</button></div><div class="row"><button id="prev">← Vorige</button><button id="next">Volgende →</button><button id="shuffle">Schudden</button></div><label><input type="checkbox" id="retry"> Alleen kaarten die ik nog niet ken</label><button id="reset">Voortgang module wissen</button><footer><p>Je voortgang wordt alleen in deze browser bewaard.</p><p id="warning"></p></footer></main><script>
-const decks=[{name:'Module 1 · Getallen en verzamelingen',cards:`Wat is een verzameling?|Een groepering van dingen of objecten met een gemeenschappelijk kenmerk. § Bijvoorbeeld: de verzameling van even getallen.
-Wat zijn elementen?|De objecten die tot een verzameling behoren. § In {2, 4, 6} is 4 een element.
-Op welke twee manieren kun je een verzameling voorstellen?|Door opsomming en in een venndiagram. § Opsomming: {1, 2, 3}. Venndiagram: elementen in een gesloten kromme.
-Wat is een deelverzameling?|Een verzameling waarvan elk element ook een element van de andere verzameling is. § {2, 4} is een deelverzameling van {2, 4, 6}.
-Wat betekenen ∈ en ∉?|Is een element van / is geen element van. § 2 ∈ {2, 4}; 3 ∉ {2, 4}.
-Wat betekenen ⊂ en ⊄?|Is een deelverzameling van / is geen deelverzameling van. § {2} ⊂ {2, 4}.
-Wat zijn natuurlijke getallen?|De getallen waarmee we tellen: 0, 1, 2, 3, … § Bijvoorbeeld 0, 7 en 100.
-Wat zijn gehele getallen?|De natuurlijke getallen en de negatieve gehele getallen. § Bijvoorbeeld −3, 0 en 7.
-Wat is een rationaal getal?|Een getal dat geschreven kan worden als een breuk van twee gehele getallen, waarbij de noemer verschillend is van 0. § Bijvoorbeeld 0,5 = 1/2 en 3 = 3/1.
-Welke symbolen gebruiken we voor de drie getallenverzamelingen?|ℕ: natuurlijke getallen. ℤ: gehele getallen. ℚ: rationale getallen. § −2 ∈ ℤ; 1/2 ∈ ℚ.
-Hoe verhouden de drie getallenverzamelingen zich tot elkaar?|ℕ ⊂ ℤ ⊂ ℚ § Elk natuurlijk getal is ook geheel en rationaal.
-Wat is een toestandsteken?|Een plus- of minteken dat aangeeft of een getal groter of kleiner is dan nul. § Bijvoorbeeld −5 en +5.
-Waarom heet ons talstelsel een decimaal talstelsel?|Omdat we tien cijfers gebruiken: 0 tot en met 9. § Er zijn tien verschillende cijfers, niet tien getallen.
-Waarom is het decimaal talstelsel een positiestelsel?|Omdat de waarde van een cijfer afhankelijk is van zijn plaats in het getal. § In 52 is de 5 vijftig waard; in 25 is hij vijf waard.
-Wat is een stambreuk?|Een breuk waarvan de teller 1 is en de noemer een natuurlijk getal verschillend van 0. § Bijvoorbeeld 1/7.
-Wat is een echte breuk?|Een breuk waarbij de teller kleiner is dan de noemer (bij positieve breuken). § Bijvoorbeeld 2/5.
-Wat is een onechte breuk?|Bij positieve breuken: een breuk waarbij de teller groter dan of gelijk is aan de noemer. § Bijvoorbeeld 7/5 of 5/5.
-Wat is de schaal?|De verhouding van de afmeting op het schaalmodel tot de afmeting in werkelijkheid. § Schaal 1:100: 1 cm komt overeen met 100 cm.
-Wat betekent procent?|Per honderd. § 25% = 25/100.
-Wat is de periode van een decimale schrijfwijze?|De cijfergroep die telkens terugkomt. § Bij 0,333… is de periode 3.
-Welke drie resultaten kun je krijgen als je de teller deelt door de noemer?|Een geheel getal, een eindig decimaal getal of een decimale vorm met een periode. § 6/3 = 2; 1/4 = 0,25; 1/3 = 0,333…
-Hoe rond je af op een tiende?|Kijk naar het cijfer van de honderdsten. Kleiner dan 5: naar beneden. Vanaf 5: naar boven. § 3,46 wordt 3,5.
-Wat is schatten?|Een benaderende uitkomst bepalen door met afgeronde getallen te werken. § 49 × 21 is ongeveer 50 × 20 = 1000.
-Wat betekent ∈ in 4 ∈ ℕ?|4 is een element van de natuurlijke getallen.
-Is −3 een natuurlijk getal?|Nee, wel een geheel getal.
-Is 0,25 rationaal? Waarom?|Ja, 0,25 = 1/4.
-Wat is de periode van 0,121212…?|12.`},{name:'Module 2 · Oriëntatie in de ruimte',cards:`Noem de zes ruimtefiguren uit je handboek.|Kubus, balk, piramide, cilinder, kegel en bol. § Denk aan een dobbelsteen, doos, piramide, blik, ijshoorntje en bal.
-Welke ruimtefiguur heeft geen vlakke zijvlakken?|Een bol. § Denk aan een voetbal.
-Wat is het grondvlak?|Het vlak waarop een ruimtefiguur rust. § Bijvoorbeeld de cirkel onderaan een rechtopstaande cilinder.
-Wat is de mantel?|Het gebogen vlak van een cilinder of kegel. § Denk aan het etiket rond een blik.
-Welke vorm hebben de zijvlakken van een kubus?|Vierkanten. § Denk aan een dobbelsteen.
-Welke vorm hebben de zijvlakken van een balk?|Rechthoeken. § Denk aan een schoendoos.
-Welke vorm hebben de zijvlakken naast het grondvlak van een piramide?|Driehoeken. § Denk aan de driehoekige vlakken van een piramide.
-Hoe stel je een punt voor?|Met een stip en een hoofdletter. § Bijvoorbeeld • A.
-Wat is een lijnstuk?|Een deel van een rechte dat begrensd wordt door twee punten. § Het heeft een begin- en eindpunt: [AB].
-Wat is een rechte?|Een lijn die aan beide kanten onbegrensd doorloopt. § Geen begin- of eindpunt.
-Wat is een halfrechte?|Een deel van een rechte dat aan één kant begrensd is door een punt. § Wel een beginpunt, geen eindpunt.
-Wat is de drager van een lijnstuk?|De rechte waarvan het lijnstuk een deel is. § Verleng het lijnstuk aan beide kanten.
-Hoeveel punten bevat een lijnstuk?|Oneindig veel punten. § Tussen twee verschillende punten kun je altijd nog een punt vinden.
-Hoeveel rechten kun je door twee verschillende punten tekenen?|Juist één rechte. § Twee verschillende punten leggen de rechte vast.
-Wat zijn collineaire punten?|Punten die op dezelfde rechte liggen. § Ze liggen op één rechte lijn.
-Wat zijn niet-collineaire punten?|Punten die niet allemaal op dezelfde rechte liggen. § Je kunt niet één rechte door alle punten tekenen.
-Wat is een hoek?|Twee halfrechten met hetzelfde grenspunt. § Denk aan twee stralen die vanuit hetzelfde punt vertrekken.
-Wat zijn de benen van een hoek?|De twee halfrechten die de hoek vormen. § De twee halfrechten.
-Wat is het hoekpunt?|Het gemeenschappelijke grenspunt van de twee halfrechten. § Het punt waar de benen samenkomen.
-Wat is een veelhoek?|Een vlakke figuur begrensd door lijnstukken. § Bijvoorbeeld een driehoek of vijfhoek.
-Wat is een diagonaal?|Een lijnstuk begrensd door twee niet-opeenvolgende hoekpunten van een veelhoek. § Verbind twee hoekpunten die geen zijde delen.
-Wat is een convexe veelhoek?|Een veelhoek waarbij alle diagonalen in de veelhoek liggen. § Geen diagonaal loopt buiten de figuur.
-Hoeveel punten bepalen een driehoek?|Drie niet-collineaire punten. § De drie punten mogen niet op één rechte liggen.
-Wat is de ingesloten hoek van twee opeenvolgende zijden?|De hoek die door die twee zijden gevormd wordt. § Bij [AB] en [BC] is dat hoek B.
-Wat zijn de aanliggende hoeken van een zijde?|De hoeken aan de twee eindpunten van die zijde. § Bij [AB] zijn dat hoek A en hoek B.
-Wat is de overstaande zijde van hoek A in driehoek ABC?|[BC] § De zijde die niet aan A raakt.
-Wat is de overstaande hoek van zijde [AB] in driehoek ABC?|Hoek C. § Het hoekpunt dat niet op [AB] ligt.
-Wat is het verschil tussen [AB], AB en [AB zonder sluitend haakje?|Lijnstuk, rechte en halfrechte met grenspunt A. § Lijnstuk: twee eindpunten. Rechte: geen. Halfrechte: één.
-Wat is het verschil tussen A ∈ r en [AB] ⊂ r?|Punt A ligt op rechte r. Lijnstuk [AB] is een deel van rechte r. § ∈ gebruik je voor een punt; ⊂ voor een deelverzameling.
-Hoeveel eindpunten heeft een halfrechte?|Eén.
-Hoeveel eindpunten heeft een rechte?|Geen.
-Hoe heet het lijnstuk tussen twee niet-opeenvolgende hoekpunten?|Een diagonaal.
-Hoe heet een veelhoek waarvan alle diagonalen binnen de figuur liggen?|Een convexe veelhoek.`},{name:'Module 3 · Rekenen met positieve getallen',cards:`Wat is de ijk van een getallenas?|De gekozen eenheid waarmee je de getallenas indeelt. § Bijvoorbeeld één streepje per 2 eenheden.
-Wat betekenen ≤ en ≥?|Kleiner dan of gelijk aan / groter dan of gelijk aan. § 3 ≤ 3 en 5 ≥ 2.
-Hoe heten de getallen bij een optelling?|Termen. § In 3 + 5 zijn 3 en 5 de termen.
-Hoe heet het resultaat van een optelling?|De som. § 3 + 5 = 8: de som is 8.
-Hoe heten de getallen bij een aftrekking?|Het aftrektal en de aftrekker. § 8 − 3: 8 is het aftrektal, 3 de aftrekker.
-Hoe heet het resultaat van een aftrekking?|Het verschil. § 8 − 3 = 5: het verschil is 5.
-Hoe heten de getallen bij een vermenigvuldiging?|Factoren. § 3 × 5: 3 en 5 zijn factoren.
-Hoe heet het resultaat van een vermenigvuldiging?|Het product. § 3 × 5 = 15: het product is 15.
-Hoe heten de getallen bij een deling?|Het deeltal en de deler. § 12 : 3: 12 is het deeltal, 3 de deler.
-Hoe heet het resultaat van een deling?|Het quotiënt. § 12 : 3 = 4: het quotiënt is 4.
-Wat is commutativiteit?|De termen of factoren mogen van plaats wisselen zonder dat de uitkomst verandert. § Verwisselen: 3 + 5 = 5 + 3. De uitkomst blijft gelijk.
-Welke bewerkingen zijn commutatief?|Optelling en vermenigvuldiging. § 3 + 5 = 5 + 3 en 3 × 5 = 5 × 3.
-Wat is associativiteit?|De manier waarop je termen of factoren groepeert, verandert de uitkomst niet. § Groeperen: (2 + 3) + 4 = 2 + (3 + 4).
-Welke bewerkingen zijn associatief?|Optelling en vermenigvuldiging. § Bij aftrekken werkt dit niet altijd.
-Wat is distributiviteit?|Een vermenigvuldiging verdelen over een som of verschil: a × (b + c) = a × b + a × c. § Verdelen: 3 × (5 + 2) = 3 × 5 + 3 × 2. Ook bij aftrekking.
-Wat is een neutraal element?|Een element dat bij een bewerking het andere getal onveranderd laat. § Het getal verandert niet: 7 + 0 = 7.
-Wat is het neutraal element van de optelling?|0. § 7 + 0 = 7.
-Wat is het neutraal element van de vermenigvuldiging?|1. § 7 × 1 = 7.
-Wat is het opslorpend element van de vermenigvuldiging?|0. § 7 × 0 = 0.
-Wat is het grondtal van een macht?|Het getal dat tot een macht verheven wordt. § In 5³ is 5 het grondtal.
-Wat geeft de exponent aan?|Hoeveel keer het grondtal als factor voorkomt. § In 5³ is 3 de exponent: 5 × 5 × 5.
-Wat is een kwadraat?|Een macht met exponent 2. § 5² = 25.
-Wat is de vierkantswortel van een positief getal?|Het positieve getal waarvan het kwadraat gelijk is aan dat getal. § √25 = 5, want 5² = 25.
-Hoe bereken je 15% van een getal?|Vermenigvuldig het getal met 0,15. § 15% van 200 = 30.
-Hoe vermeerder je een getal met 15% in één bewerking?|Vermenigvuldig met 1,15. § 200 × 1,15 = 230.
-Hoe verminder je een getal met 15% in één bewerking?|Vermenigvuldig met 0,85. § 200 × 0,85 = 170.
-Wat is de volgorde van de bewerkingen?|Haakjes; machten en vierkantswortels; vermenigvuldigingen en delingen; optellingen en aftrekkingen. § 2 + 3 × 4 = 14.
-Wat doe je bij bewerkingen met dezelfde voorrang?|Je werkt van links naar rechts. § 12 : 3 × 2 = 8.
-Welk kernwoord hoort bij commutativiteit?|Verwisselen.
-Welk kernwoord hoort bij associativiteit?|Groeperen.
-Welk kernwoord hoort bij distributiviteit?|Verdelen.
-Welke eigenschap: 7 × 3 = 3 × 7?|Commutativiteit.
-Welke eigenschap: (2 + 3) + 4 = 2 + (3 + 4)?|Associativiteit.
-Welke eigenschap: 4 × (10 + 2) = 4 × 10 + 4 × 2?|Distributiviteit.
-Vul aan: a + b = … (commutativiteit)|b + a.
-Vul aan: (a × b) × c = … (associativiteit)|a × (b × c).
-Werk uit: 5 × (20 − 3) met distributiviteit.|5 × 20 − 5 × 3.
-Breng de gemeenschappelijke factor buiten haakjes: 6 × 13 + 6 × 7.|6 × (13 + 7).
-Is aftrekken commutatief? Geef een voorbeeld.|Nee: 8 − 3 ≠ 3 − 8.
-Waarom is 1 neutraal bij vermenigvuldiging?|Een getal maal 1 blijft hetzelfde.
-Waarom is 0 opslorpend bij vermenigvuldiging?|Een getal maal 0 wordt altijd 0.`}].map(d=>({...d,cards:d.cards.split('\n').map(s=>s.split('|'))}));
-const $=id=>document.getElementById(id);let m=0,i=0,flip=false,order=[],known={};const key='studiekaarten-v1';try{known=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify(known))}catch(e){$('warning').textContent='Bewaren lukt niet in deze browser.'}}function id(j){return m+'-'+j}function active(){return order.filter(j=>!$('retry').checked||known[id(j)]!==true)}function render(){const a=active(),n=decks[m].cards.length,k=decks[m].cards.filter((_,j)=>known[id(j)]===true).length;i=a.length?(i+a.length)%a.length:0;$('status').textContent=`${a.length?i+1:0} / ${a.length} kaarten · ${k} van ${n} gekend`;$('progress').value=100*k/n;$('face').textContent=a.length?(flip?'ANTWOORD':'VRAAG'):'KLAAR';$('content').textContent=a.length?decks[m].cards[a[i]][flip?1:0].replace(' § ', '\n\nVoorbeeld / uitleg: '):'Alle kaarten gekend!';$('hint').hidden=!a.length;for(const b of ['card','yes','no','prev','next','shuffle'])$(b).disabled=!a.length}function start(){order=decks[m].cards.map((_,j)=>j);i=0;flip=false;render()}function move(d){i+=d;flip=false;render()}function rate(v){const a=active();if(!a.length)return;known[id(a[i])]=v;save();if(!v||!$('retry').checked)i++;flip=false;render()}decks.forEach((d,j)=>$('module').add(new Option(d.name,j)));$('module').onchange=()=>{m=Number($('module').value);start()};$('card').onclick=()=>{flip=!flip;render()};$('yes').onclick=()=>rate(true);$('no').onclick=()=>rate(false);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('retry').onchange=()=>{i=0;flip=false;render()};$('shuffle').onclick=()=>{for(let j=order.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}i=0;flip=false;render()};$('reset').onclick=()=>{if(confirm('Voortgang van deze module wissen?')){decks[m].cards.forEach((_,j)=>delete known[id(j)]);save();start()}};start();
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#20332e;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 16px}h1{font-size:28px;margin-bottom:4px}p{line-height:1.5}button,select{font:inherit;border:1px solid #b6c8c0;border-radius:12px;padding:13px;background:white;color:inherit;cursor:pointer}select{width:100%}button:focus-visible,select:focus-visible{outline:3px solid #438c70}#card{width:100%;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:25px;margin:18px 0;box-shadow:0 5px 20px #173a2010}#face{font-size:12px;letter-spacing:2px;color:#52756a}#content{white-space:pre-line;font-size:18px;font-weight:600;line-height:1.45}small{color:#52756a}.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.row button{flex:1}#yes{background:#176b4d;color:white}#no{background:#fff0df;color:#75430b}progress{width:100%;accent-color:#176b4d;height:12px}label{display:block;margin:18px 0}button:disabled{opacity:.45;cursor:default}footer{font-size:13px;color:#52756a} </style></head><body><main><h1>Wiskunde · Studiekaarten</h1><p>Lees de vraag, zeg het antwoord hardop en draai de kaart om.</p><select id="module" aria-label="Module"></select><p id="status" aria-live="polite"></p><progress id="progress" value="0" max="100"></progress><button id="card"><span id="face"></span><span id="content"></span><span id="diagram" aria-hidden="true"></span><small id="hint">Tik om om te draaien</small></button><div class="row"><button id="no">↻ Nog oefenen</button><button id="yes">✓ Gekend</button></div><div class="row"><button id="prev">← Vorige</button><button id="next">Volgende →</button><button id="shuffle">Schudden</button></div><label><input type="checkbox" id="retry"> Alleen kaarten die ik nog niet ken</label><button id="reset">Voortgang module wissen</button><footer><p>Antwoorden volgen de vaktaal van het handboek; voorbeelden en korte uitleg zijn aanvullend. Extra geheugensteuntjes zijn geen letterlijke boektermen. Je voortgang wordt alleen in deze browser bewaard.</p><p id="warning"></p></footer></main><script>
+const decks=[{name:'Module 1 · Getallen en verzamelingen',cards:`Wat is een verzameling?|Een groepering van dingen of objecten met een gemeenschappelijk kenmerk vormt een verzameling. § Bijvoorbeeld: de verzameling van even getallen. ¶ 15
+Wat zijn elementen?|De objecten die tot een verzameling behoren. § In {2, 4, 6} is 4 een element. ¶ 15
+Op welke twee manieren kun je een verzameling voorstellen?|Door opsomming en in een venndiagram. § Opsomming: {1, 2, 3}. Venndiagram: elementen in een gesloten kromme. ¶ 15
+Wat is een deelverzameling?|Als elk element van verzameling A ook een element van verzameling B is, dan is A een deelverzameling van B. § {2, 4} is een deelverzameling van {2, 4, 6}. ¶ 17
+Wat betekenen ∈ en ∉?|Is een element van / is geen element van. § 2 ∈ {2, 4}; 3 ∉ {2, 4}. ¶ 17
+Wat betekenen ⊂ en ⊄?|Is een deelverzameling van / is geen deelverzameling van. § {2} ⊂ {2, 4}. ¶ 17
+Wat zijn natuurlijke getallen?|De getallen waarmee we tellen: 0, 1, 2, 3, … § Bijvoorbeeld 0, 7 en 100. ¶ 26
+Wat zijn gehele getallen?|De natuurlijke getallen en de negatieve gehele getallen. § Bijvoorbeeld −3, 0 en 7. ¶ 26
+Wat is een rationaal getal?|Een rationaal getal is een getal dat kan worden geschreven als een breuk van twee gehele getallen, waarbij de noemer verschillend moet zijn van 0. § Bijvoorbeeld 0,5 = 1/2 en 3 = 3/1. ¶ 54
+Welke symbolen gebruiken we voor de drie getallenverzamelingen?|ℕ: natuurlijke getallen. ℤ: gehele getallen. ℚ: rationale getallen. § −2 ∈ ℤ; 1/2 ∈ ℚ. ¶ 54
+Hoe verhouden de drie getallenverzamelingen zich tot elkaar?|ℕ ⊂ ℤ ⊂ ℚ § Elk natuurlijk getal is ook geheel en rationaal. ¶ 54
+Wat is een toestandsteken?|Een plus- of minteken dat aangeeft of een getal groter of kleiner is dan nul. § Bijvoorbeeld −5 en +5. ¶ 26
+Waarom heet ons talstelsel een decimaal talstelsel?|Met de tien cijfers 0 tot en met 9 kun je alle getallen noteren. Daarom is het talstelsel tiendelig of decimaal. § Er zijn tien verschillende cijfers, niet tien getallen. ¶ 37
+Waarom is het decimaal talstelsel een positiestelsel?|Omdat de waarde van een cijfer afhankelijk is van zijn plaats in het getal. § In 52 is de 5 vijftig waard; in 25 is hij vijf waard. ¶ 37
+Wat is een stambreuk?|Stambreuken zijn breuken waarbij de teller gelijk is aan 1 en de noemer een natuurlijk getal is (niet 0). § Bijvoorbeeld 1/7. ¶ 43
+Wat is een echte breuk?|Bij echte breuken is het deel dat je neemt (de teller) kleiner dan het geheel (de noemer). § Bijvoorbeeld 2/5. ¶ 43
+Wat is een onechte breuk?|Alle andere breuken dan echte breuken zijn onechte breuken. § Bijvoorbeeld 7/5 of 5/5. ¶ 43
+Wat is de schaal?|De verhouding van de afmeting op het schaalmodel tot de afmeting in werkelijkheid. § Schaal 1:100: 1 cm komt overeen met 100 cm. ¶ 45
+Wat betekent procent?|Per honderd. § 25% = 25/100. ¶ 56
+Wat is de periode van een decimale schrijfwijze?|De cijfergroep die telkens terugkomt. § Bij 0,333… is de periode 3. ¶ 54
+Welke drie resultaten kun je krijgen als je de teller deelt door de noemer?|Een geheel getal, een decimaal getal of een decimale vorm die geen geheel of geen decimaal getal is. § 6/3 = 2; 1/4 = 0,25; 1/3 = 0,333… ¶ 54
+Hoe rond je af op een tiende?|Kijk naar het cijfer van de honderdsten. Kleiner dan 5: naar beneden. Vanaf 5: naar boven. § 3,46 wordt 3,5. ¶ 64
+Wat is schatten?|Een benaderende uitkomst bepalen door met afgeronde getallen te werken. § 49 × 21 is ongeveer 50 × 20 = 1000. ¶ 65
+Wat betekent ∈ in 4 ∈ ℕ?|4 is een element van de natuurlijke getallen. ¶ 28
+Is −3 een natuurlijk getal?|Nee, wel een geheel getal. ¶ 26
+Is 0,25 rationaal? Waarom?|Ja, 0,25 = 1/4. ¶ 54
+Wat is de periode van 0,121212…?|12. ¶ 54`},{name:'Module 2 · Oriëntatie in de ruimte',cards:`Noem de zes ruimtefiguren uit je handboek.|Kubus, balk, piramide, cilinder, kegel en bol. § Denk aan een dobbelsteen, doos, piramide, blik, ijshoorntje en bal. ¶ 77
+Welke ruimtefiguur heeft geen vlakke zijvlakken?|Een bol. § Denk aan een voetbal. ¶ 77
+Wat is het grondvlak?|Het zijvlak waarop de kubus, de balk, de piramide, de cilinder en de kegel rust, is het grondvlak. § Bijvoorbeeld de cirkel onderaan een rechtopstaande cilinder. ¶ 77
+Wat is de mantel?|Het gebogen vlak van een cilinder of kegel. § Denk aan het etiket rond een blik. ¶ 77
+Welke vorm hebben de zijvlakken van een kubus?|Vierkanten. § Denk aan een dobbelsteen. ¶ 78
+Welke vorm hebben de zijvlakken van een balk?|Rechthoeken. § Denk aan een schoendoos. ¶ 78
+Welke vorm hebben de zijvlakken naast het grondvlak van een piramide?|Driehoeken. § Denk aan de driehoekige vlakken van een piramide. ¶ 78
+Hoe stel je een punt voor?|Met een stip en een hoofdletter. § Bijvoorbeeld • A. ¶ 86
+Wat is een lijnstuk?|Een lijnstuk wordt begrensd door twee punten en is een verzameling van oneindig veel punten. § Het heeft een begin- en eindpunt: [AB]. ¶ 86
+Wat is een rechte?|Als je een lijnstuk aan beide kanten onbegrensd doortekent, krijg je een rechte. Een rechte is een verzameling van oneindig veel punten. § Geen begin- of eindpunt. ¶ 87
+Wat is een halfrechte?|Het deel van rechte r begrensd door punt A en aan de kant van punt B is een halfrechte [AB. § Wel een beginpunt, geen eindpunt. ¶ 87
+Wat is de drager van een lijnstuk?|De rechte waarvan het lijnstuk een deel is. § Verleng het lijnstuk aan beide kanten. ¶ 87
+Hoeveel punten bevat een lijnstuk?|Oneindig veel punten. § Tussen twee verschillende punten kun je altijd nog een punt vinden. ¶ 86
+Hoeveel rechten kun je door twee verschillende punten tekenen?|Juist één rechte. § Twee verschillende punten leggen de rechte vast. ¶ 87
+Wat zijn collineaire punten?|Punten die op dezelfde rechte liggen. § Ze liggen op één rechte lijn. ¶ 87
+Wat zijn niet-collineaire punten?|Punten die niet allemaal op dezelfde rechte liggen. § Je kunt niet één rechte door alle punten tekenen. ¶ 87
+Wat is een hoek?|Twee halfrechten met hetzelfde grenspunt vormen een hoek. § Denk aan twee stralen die vanuit hetzelfde punt vertrekken. ¶ 87
+Wat zijn de benen van een hoek?|De twee halfrechten die de hoek vormen. § De twee halfrechten. ¶ 87
+Wat is het hoekpunt?|Het gemeenschappelijke grenspunt van de twee halfrechten. § Het punt waar de benen samenkomen. ¶ 87
+Wat is een veelhoek?|Een vlakke figuur begrensd door lijnstukken. § Bijvoorbeeld een driehoek of vijfhoek. ¶ 94
+Wat is een diagonaal?|Een lijnstuk begrensd door twee niet-opeenvolgende hoekpunten van een veelhoek. § Verbind twee hoekpunten die geen zijde delen. ¶ 95
+Wat is een convexe veelhoek?|Bij een convexe veelhoek liggen alle diagonalen in de veelhoek. § Geen diagonaal loopt buiten de figuur. ¶ 97
+Hoeveel punten bepalen een driehoek?|Drie niet-collineaire punten. § De drie punten mogen niet op één rechte liggen. ¶ 96
+Wat is de ingesloten hoek van twee opeenvolgende zijden?|De hoek die door die twee zijden gevormd wordt. § Bij [AB] en [BC] is dat hoek B. ¶ 94
+Wat zijn de aanliggende hoeken van een zijde?|De hoeken aan de twee eindpunten van die zijde. § Bij [AB] zijn dat hoek A en hoek B. ¶ 94
+Wat is de overstaande zijde van hoek A in driehoek ABC?|[BC] § De zijde die niet aan A raakt. ¶ 96
+Wat is de overstaande hoek van zijde [AB] in driehoek ABC?|Hoek C. § Het hoekpunt dat niet op [AB] ligt. ¶ 96
+Wat is het verschil tussen [AB], AB en [AB zonder sluitend haakje?|Lijnstuk, rechte en halfrechte met grenspunt A. § Lijnstuk: twee eindpunten. Rechte: geen. Halfrechte: één. ¶ 87
+Wat is het verschil tussen A ∈ r en [AB] ⊂ r?|Punt A ligt op rechte r. Lijnstuk [AB] is een deel van rechte r. § ∈ gebruik je voor een punt; ⊂ voor een deelverzameling. ¶ 87
+Hoeveel eindpunten heeft een halfrechte?|Eén. ¶ 87
+Hoeveel eindpunten heeft een rechte?|Geen. ¶ 87
+Hoe heet het lijnstuk tussen twee niet-opeenvolgende hoekpunten?|Een diagonaal. ¶ 95
+Hoe heet een veelhoek waarvan alle diagonalen binnen de figuur liggen?|Een convexe veelhoek. ¶ 97`},{name:'Module 3 · Rekenen met positieve getallen',cards:`Wat is de ijk van een getallenas?|De twee getallen die je op een getallenas aanduidt, vormen de ijk. Hun afstand bepaalt de plaats van de andere getallen. § Bijvoorbeeld één streepje per 2 eenheden. ¶ 109
+Wat betekenen ≤ en ≥?|Kleiner dan of gelijk aan / groter dan of gelijk aan. § 3 ≤ 3 en 5 ≥ 2. ¶ 109
+Hoe heten de getallen bij een optelling?|Termen. § In 3 + 5 zijn 3 en 5 de termen. ¶ 120
+Hoe heet het resultaat van een optelling?|De som. § 3 + 5 = 8: de som is 8. ¶ 120
+Hoe heten de getallen bij een aftrekking?|Het aftrektal en de aftrekker. § 8 − 3: 8 is het aftrektal, 3 de aftrekker. ¶ 120
+Hoe heet het resultaat van een aftrekking?|Het verschil. § 8 − 3 = 5: het verschil is 5. ¶ 120
+Hoe heten de getallen bij een vermenigvuldiging?|Factoren. § 3 × 5: 3 en 5 zijn factoren. ¶ 120
+Hoe heet het resultaat van een vermenigvuldiging?|Het product. § 3 × 5 = 15: het product is 15. ¶ 120
+Hoe heten de getallen bij een deling?|Het deeltal en de deler. § 12 : 3: 12 is het deeltal, 3 de deler. ¶ 120
+Hoe heet het resultaat van een deling?|Het quotiënt. § 12 : 3 = 4: het quotiënt is 4. ¶ 120
+Wat is commutativiteit?|Bij een optelling en bij een vermenigvuldiging mag je de getallen van plaats wisselen. Dit is de commutatieve eigenschap (wisseleigenschap).\\n a + b = b + a; a · b = b · a. § Verwisselen: 3 + 5 = 5 + 3. De uitkomst blijft gelijk. ¶ 123
+Welke bewerkingen zijn commutatief?|Optelling en vermenigvuldiging. § 3 + 5 = 5 + 3 en 3 × 5 = 5 × 3. ¶ 123
+Wat is associativiteit?|Bij een optelling en bij een vermenigvuldiging mag je de volgorde waarin je de bewerking uitvoert, veranderen. Dat betekent dat je haakjes mag plaatsen, verplaatsen of weglaten. Dit is de associatieve eigenschap (schakeleigenschap).\\n(a + b) + c = a + (b + c); (a · b) · c = a · (b · c). § Groeperen: (2 + 3) + 4 = 2 + (3 + 4). ¶ 124
+Welke bewerkingen zijn associatief?|Optelling en vermenigvuldiging. § Bij aftrekken werkt dit niet altijd. ¶ 124
+Wat is distributiviteit?|Om een getal te vermenigvuldigen met een som (een verschil), mag je dat getal vermenigvuldigen met elke term van die som (dat verschil) en de verkregen producten optellen (aftrekken). De vermenigvuldiging is distributief ten opzichte van de optelling (aftrekking). Dit is de verdeeleigenschap.\\na · (b + c) = a · b + a · c; a · (b − c) = a · b − a · c. § Verdelen: 3 × (5 + 2) = 3 × 5 + 3 × 2. Ook bij aftrekking. ¶ 124
+Wat is een neutraal element?|0 is het neutraal element voor de optelling. 1 is het neutraal element voor de vermenigvuldiging. Het resultaat blijft gelijk aan het oorspronkelijke getal. § Het getal verandert niet: 7 + 0 = 7. ¶ 125
+Wat is het neutraal element van de optelling?|0 is het neutraal element voor de optelling. a + 0 = a = 0 + a. § 7 + 0 = 7. ¶ 125
+Wat is het neutraal element van de vermenigvuldiging?|1 is het neutraal element voor de vermenigvuldiging. a · 1 = a = 1 · a. § 7 × 1 = 7. ¶ 125
+Wat is het opslorpend element van de vermenigvuldiging?|0 is het opslorpend element voor de vermenigvuldiging. a · 0 = 0 = 0 · a. § 7 × 0 = 0. ¶ 125
+Wat is het grondtal van een macht?|Het getal dat tot een macht verheven wordt. § In 5³ is 5 het grondtal. ¶ 143
+Wat geeft de exponent aan?|Hoeveel keer het grondtal als factor voorkomt. § In 5³ is 3 de exponent: 5 × 5 × 5. ¶ 143
+Wat is een kwadraat?|Een macht met exponent 2. § 5² = 25. ¶ 144
+Wat is de vierkantswortel van een positief getal?|Het positieve getal waarvan het kwadraat gelijk is aan dat getal. § √25 = 5, want 5² = 25. ¶ 148
+Hoe bereken je 15% van een getal?|Vermenigvuldig het getal met 0,15. § 15% van 200 = 30. ¶ 138
+Hoe vermeerder je een getal met 15% in één bewerking?|Vermenigvuldig met 1,15. § 200 × 1,15 = 230. ¶ 138
+Hoe verminder je een getal met 15% in één bewerking?|Vermenigvuldig met 0,85. § 200 × 0,85 = 170. ¶ 138
+Wat is de volgorde van de bewerkingen?|Bereken eerst wat tussen haakjes staat. Bereken de machten en vierkantswortels. Voer de vermenigvuldigingen en delingen uit van links naar rechts. Voer de optellingen en aftrekkingen uit van links naar rechts. § 2 + 3 × 4 = 14. ¶ 154
+Wat doe je bij bewerkingen met dezelfde voorrang?|Je werkt van links naar rechts. § 12 : 3 × 2 = 8. ¶ 153
+Welk kernwoord hoort bij commutativiteit?|Verwisselen (wisseleigenschap). ¶ 122
+Welk kernwoord hoort bij associativiteit?|Groeperen (schakeleigenschap). ¶ 122
+Welk kernwoord hoort bij distributiviteit?|Verdelen (verdeeleigenschap). ¶ 124
+Welke eigenschap: 7 × 3 = 3 × 7?|Commutativiteit. ¶ 123
+Welke eigenschap: (2 + 3) + 4 = 2 + (3 + 4)?|Associativiteit. ¶ 124
+Welke eigenschap: 4 × (10 + 2) = 4 × 10 + 4 × 2?|Distributiviteit. ¶ 124
+Vul aan: a + b = … (commutativiteit)|b + a. ¶ 123
+Vul aan: (a × b) × c = … (associativiteit)|a × (b × c). ¶ 124
+Werk uit: 5 × (20 − 3) met distributiviteit.|5 × 20 − 5 × 3. ¶ 124
+Breng de gemeenschappelijke factor buiten haakjes: 6 × 13 + 6 × 7.|6 × (13 + 7). ¶ 124
+Is aftrekken commutatief? Geef een voorbeeld.|Nee: 8 − 3 ≠ 3 − 8. ¶ 123
+Waarom is 1 neutraal bij vermenigvuldiging?|Een getal maal 1 blijft hetzelfde. ¶ 125
+Waarom is 0 opslorpend bij vermenigvuldiging?|Een getal maal 0 wordt altijd 0. ¶ 125`},{name:"Module 4 · Meten en tekenen van lijnstukken en hoeken",cards:`Wat is de afstand tussen twee punten X en Y?|De lengte van het lijnstuk [XY]. § Bijvoorbeeld: |XY| = 4 cm. Noteer altijd een eenheid. ¶ 166
+Hoe noteer je de lengte van lijnstuk [AB]?|Met |AB|, bijvoorbeeld |AB| = 6 cm. ¶ 166
+Hoe duid je even lange lijnstukken aan?|Met hetzelfde merkteken. § Je kunt met een passer controleren of ze even lang zijn. ¶ 167
+Wat is het midden van een lijnstuk?|Het midden van een lijnstuk is het punt dat het lijnstuk in twee even lange lijnstukken verdeelt. § Precies halverwege: |KM| = |ML|. ¶ 167
+Vul aan: Het midden van een lijnstuk is het … dat het lijnstuk in twee … lijnstukken verdeelt.|punt; even lange. ¶ 167
+[AB] is 12 cm lang. M is het midden. Hoe lang is [AM]?|6 cm. ¶ 167
+Hoe construeer je [CD] even lang als [AB]?|Neem |AB| als passeropening. Teken een boog met C als middelpunt. Duid D aan op de boog. Teken [CD]. ¶ 168
+Wat betekent schaal 1 : 25?|De afmetingen van het model zijn 25 keer kleiner dan in werkelijkheid. ¶ 169
+Een model is 4 cm lang op schaal 1 : 25. Hoe lang in werkelijkheid?|4 × 25 = 100 cm. ¶ 169
+Wat betekent schaal 10 : 1?|Het model is tien keer groter dan in werkelijkheid. ¶ 170
+Hoe groot is een scherpe hoek?|Kleiner dan 90° (en groter dan 0°). ¶ 181
+Hoe groot is een rechte hoek?|90°. ¶ 181
+Hoe groot is een stompe hoek?|Groter dan 90° en kleiner dan 180°. ¶ 181
+Hoe groot is een gestrekte hoek?|180°. ¶ 181
+Hoe groot is een nulhoek?|0°. De benen vallen samen. ¶ 181
+Hoe groot is een inspringende hoek?|Groter dan 180° en kleiner dan 360°. ¶ 181
+Hoe groot is een volle hoek?|360°. De benen vallen samen. ¶ 181
+Welke soort hoek is 45°?|Een scherpe hoek. ¶ 181
+Welke soort hoek is 135°?|Een stompe hoek. ¶ 181
+Welke soort hoek is 270°?|Een inspringende hoek. ¶ 181
+Wat is de bissectrice van een hoek?|De bissectrice van een hoek is de rechte die de hoek in twee even grote hoeken verdeelt. § Ze deelt de hoek precies in twee. ¶ 183
+Vul aan: De bissectrice van een hoek is de … die de hoek in twee … hoeken verdeelt.|rechte; even grote. ¶ 183
+Een hoek van 80° wordt verdeeld door zijn bissectrice. Hoe groot zijn de twee hoeken?|Elk 40°. ¶ 183
+Hoe duid je twee even grote hoeken aan?|Met hetzelfde merkteken. ¶ 183`}].map(d=>({...d,cards:d.cards.split('\n').map(s=>{const k=s.indexOf('|');return [s.slice(0,k),s.slice(k+1)]})}));
+const $=id=>document.getElementById(id);let m=0,i=0,flip=false,order=[],known={};const key='studiekaarten-v1';try{known=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify(known))}catch(e){$('warning').textContent='Bewaren lukt niet in deze browser.'}}function id(j){return m+'-'+j}function active(){return order.filter(j=>!$('retry').checked||known[id(j)]!==true)}function render(){const a=active(),n=decks[m].cards.length,k=decks[m].cards.filter((_,j)=>known[id(j)]===true).length;i=a.length?(i+a.length)%a.length:0;$('status').textContent=`${a.length?i+1:0} / ${a.length} kaarten · ${k} van ${n} gekend`;$('progress').value=100*k/n;$('face').textContent=a.length?(flip?'ANTWOORD':'VRAAG'):'KLAAR';$('content').textContent=a.length?decks[m].cards[a[i]][flip?1:0].replace(' § ', '\n\nVoorbeeld / uitleg: ').replaceAll('\\n', '\n').replace(' ¶ ', '\n\nHandboek p. '):'Alle kaarten gekend!';const q=a.length?decks[m].cards[a[i]][0]:'';const angle=({'scherpe':45,'rechte':90,'stompe':135,'gestrekte':180,'nulhoek':0,'inspringende':270,'volle':360});let deg=null;if(m===3){for(const [word,v] of Object.entries(angle)){if(q.startsWith('Hoe groot is een '+word))deg=v;}if(q.includes('Welke soort hoek'))deg=Number(q.match(/(\d+)°/)[1]);}const diagram=$('diagram');diagram.innerHTML='';if(deg!==null){const r=40,t=deg*Math.PI/180,x=90+r*Math.cos(t),y=65-r*Math.sin(t);diagram.innerHTML=`<svg width="180" height="125" viewBox="0 0 180 125"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M90 65 H150 M90 65 L${90+60*Math.cos(t)} ${65-60*Math.sin(t)}"/><path stroke="#176b4d" d="${deg===360?'M130 65 A40 40 0 1 0 50 65 A40 40 0 1 0 130 65':`M130 65 A40 40 0 ${deg>180?1:0} 0 ${x} ${y}`}"/></g></svg>`;} $('hint').hidden=!a.length;for(const b of ['card','yes','no','prev','next','shuffle'])$(b).disabled=!a.length}function start(){order=decks[m].cards.map((_,j)=>j);i=0;flip=false;render()}function move(d){i+=d;flip=false;render()}function rate(v){const a=active();if(!a.length)return;known[id(a[i])]=v;save();if(!v||!$('retry').checked)i++;flip=false;render()}decks.forEach((d,j)=>$('module').add(new Option(d.name,j)));$('module').onchange=()=>{m=Number($('module').value);start()};$('card').onclick=()=>{flip=!flip;render()};$('yes').onclick=()=>rate(true);$('no').onclick=()=>rate(false);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('retry').onchange=()=>{i=0;flip=false;render()};$('shuffle').onclick=()=>{for(let j=order.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}i=0;flip=false;render()};$('reset').onclick=()=>{if(confirm('Voortgang van deze module wissen?')){decks[m].cards.forEach((_,j)=>delete known[id(j)]);save();start()}};start();
 </script></body></html>
